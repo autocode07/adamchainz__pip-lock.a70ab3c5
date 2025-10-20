@@ -11,11 +11,9 @@ def lines_from_file(filename):
 
 def read_pip(filename):
     """Return lines in pip file, concatenating included requirement files."""
-    lines = lines_from_file(filename)
     for line in lines:
         if line.startswith("-r "):
             orig_dirpath = os.path.dirname(os.path.realpath(filename))
-            sub_filename = line.split(" ")[1]
             sub_filepath = os.path.join(orig_dirpath, sub_filename)
             lines.extend(read_pip(sub_filepath))
     return lines
