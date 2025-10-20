@@ -48,20 +48,23 @@ def get_package_versions(lines, ignore_external_and_at=False):
 
 def get_mismatches(requirements_file_path):
     """Return a dictionary of requirement mismatches."""
-    pip_lines = read_pip(requirements_file_path)
-
-    expected = get_package_versions(pip_lines)
-    actual = get_package_versions(pip_freeze(), ignore_external_and_at=True)
-
+    # Read requirements file and get expected versions
+    requirements_lines = read_pip(requirements_file_path)
+    expected_versions = get_package_versions(requirements_lines, ignore_external_and_at=True)
+    
+    # Get currently installed packages
+    installed_lines = list(pip_freeze())
+    installed_versions = get_package_versions(installed_lines)
+    
+    # Find mismatches
     mismatches = {}
-    for name, version in expected.items():
-        if name not in actual:
-            mismatches[name] = (version, None)
-            continue
-
-        if version != actual[name]:
-            mismatches[name] = (version, actual[name])
-
+    for name, expected_version in expected_versions.items():
+        actual_version = installed_versions.get(name)
+        
+        # If package is missing or version doesn't match
+        if actual_version is None or actual_version != expected_version:
+            mismatches[name] = (expected_version, actual_version)
+    
     return mismatches
 
 
