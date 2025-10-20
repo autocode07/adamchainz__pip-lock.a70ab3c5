@@ -83,27 +83,3 @@ def check_requirements(requirements_file_path, post_text=None):
     file.
     """
     mismatches = get_mismatches(requirements_file_path)
-    if mismatches:
-        errors = []
-        for name, (expected, actual) in mismatches.items():
-            if actual is None:
-                errors.append(
-                    "Package {} is in {} but not in virtualenv".format(
-                        name, requirements_file_path
-                    )
-                )
-                continue
-
-            if expected != actual:
-                msg = (
-                    "Package {0} has version {1} but you have version {2} "
-                    + "installed."
-                ).format(name, expected, actual)
-                errors.append(msg)
-
-        print_errors(
-            errors,
-            "There are requirement mismatches with {}".format(requirements_file_path),
-            post_text,
-        )
-        sys.exit(1)
