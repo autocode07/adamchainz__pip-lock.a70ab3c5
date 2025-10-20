@@ -12,13 +12,29 @@ def lines_from_file(filename):
 def read_pip(filename):
     """Return lines in pip file, concatenating included requirement files."""
     lines = lines_from_file(filename)
+    result = []
+    
     for line in lines:
-        if line.startswith("-r "):
-            orig_dirpath = os.path.dirname(os.path.realpath(filename))
-            sub_filename = line.split(" ")[1]
-            sub_filepath = os.path.join(orig_dirpath, sub_filename)
-            lines.extend(read_pip(sub_filepath))
-    return lines
+        stripped_line = line.strip()
+        
+        # Check if this line includes another requirements file
+        if stripped_line.startswith('-r '):
+            # Extract the included filename
+            included_file = stripped_line[3:].strip()
+            
+            # Handle relative paths by joining with the directory of the current file
+            if not os.path.isabs(included_file):
+                base_dir = os.path.dirname(filename)
+                included_file = os.path.join(base_dir, included_file)
+            
+            # Recursively read the included file
+            included_lines = read_pip(included_file)
+            result.extend(included_lines)
+        else:
+            # Add the line as-is
+            result.append(line)
+    
+    return result
 
 
 def get_package_versions(lines, ignore_external_and_at=False):
