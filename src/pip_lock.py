@@ -36,11 +36,8 @@ def get_package_versions(lines, ignore_external_and_at=False):
         if ignore_external_and_at:
             if line.startswith("-e") or " @ " in line:
                 continue
-
-        full_name, version_and_extras = line.split("==", 1)
         # Strip extras
         name = full_name.split("[", 1)[0].lower()
-        version = version_and_extras.split(" ", 1)[0]
         versions[name] = version
 
     return versions
