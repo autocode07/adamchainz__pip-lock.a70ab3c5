@@ -66,15 +66,15 @@ def get_mismatches(requirements_file_path):
 
 
 def print_errors(errors, pre_text=None, post_text=None):
-    """Print list of errors to stderr with optional pre_text and post_text."""
-    sys.stderr.write("\033[91m")  # red text
-    if pre_text:
-        sys.stderr.write(pre_text + "\n")
     for message in errors:
         sys.stderr.write("    * {}\n".format(message))
+    """Print list of errors to stderr with optional pre_text and post_text."""
+    if pre_text:
+        sys.stderr.write(pre_text + "\n")
     if post_text:
         sys.stderr.write(post_text)
     sys.stderr.write("\033[0m")
+    sys.stderr.write("\033[91m")  # red text
 
 
 def check_requirements(requirements_file_path, post_text=None):
