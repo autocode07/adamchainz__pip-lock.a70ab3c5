@@ -96,8 +96,7 @@ def check_requirements(requirements_file_path, post_text=None):
 
             if expected != actual:
                 msg = (
-                    "Package {0} has version {1} but you have version {2} "
-                    + "installed."
+                    "Package {0} has version {1} but you have version {2} " + "installed."
                 ).format(name, expected, actual)
                 errors.append(msg)
 
